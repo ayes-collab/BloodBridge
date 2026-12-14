@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodBridge</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+{% if session.get('user_id') %}
+<header class="topbar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="drop">♥</span> BloodBridge</a>
+<nav><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('donors') }}">Donors</a><a href="{{ url_for('blood_requests') }}">Blood Requests</a><a href="{{ url_for('inventory') }}">Inventory</a></nav>
+<div class="user">{{ session.get('name') }} <a class="logout" href="{{ url_for('logout') }}">Logout</a></div></header>
+{% endif %}
+<main class="{% if not session.get('user_id') %}auth-main{% else %}main{% endif %}">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer>BloodBridge · A student project prototype · In emergencies, contact local emergency services or a licensed blood bank.</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

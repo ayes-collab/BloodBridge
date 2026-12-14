@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h1>Hello, {{ session.get('name') }} 👋</h1><p class="muted">Welcome to your BloodBridge project dashboard.</p></div><a class="primary" href="{{ url_for('blood_requests') }}">＋ New blood request</a></div>
+<section class="stats"><div class="stat"><span class="stat-icon">♙</span><p>Registered donors</p><strong>{{ donors }}</strong></div><div class="stat"><span class="stat-icon">♡</span><p>Total requests</p><strong>{{ total }}</strong></div><div class="stat"><span class="stat-icon">◷</span><p>Pending requests</p><strong>{{ pending }}</strong></div></section>
+<div class="section-head"><div><p class="eyebrow">BLOOD AVAILABILITY</p><h2>Inventory snapshot</h2></div><a href="{{ url_for('inventory') }}">View inventory →</a></div>
+<section class="blood-grid">{% for item in inventory %}<div class="blood-card"><span>{{ item.blood_group }}</span><strong>{{ item.units }}</strong><small>units (demo data)</small></div>{% endfor %}</section>
+<div class="section-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent blood requests</h2></div><a href="{{ url_for('blood_requests') }}">View all →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Blood group</th><th>Units</th><th>Urgency</th><th>Status</th></tr></thead><tbody>{% for r in recent %}<tr><td>{{ r.patient }}</td><td><b class="blood-type">{{ r.blood_group }}</b></td><td>{{ r.units }}</td><td>{{ r.urgency }}</td><td><span class="pill">{{ r.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">No requests yet. Create your first request.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

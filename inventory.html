@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-title"><p class="eyebrow">STOCK MANAGEMENT</p><h1>Blood inventory</h1><p class="muted">Sample stock values for demonstrating the inventory screen.</p></div>
+{% if session.get('role') == 'Administrator' %}<section class="panel update-panel"><h2>Update stock</h2><form method="post" class="inline-form"><select name="blood_group">{% for i in inventory %}<option>{{i.blood_group}}</option>{% endfor %}</select><input type="number" name="units" min="0" placeholder="Units available" required><button class="primary">Save update</button></form></section>{% else %}<div class="hint">Login with an Administrator account to edit inventory.</div>{% endif %}
+<section class="blood-grid inventory-grid">{% for item in inventory %}<div class="blood-card"><span>{{item.blood_group}}</span><strong>{{item.units}}</strong><small>units available · demo</small><div class="stock-track"><i style="width:{{ [item.units * 4,100]|min }}%"></i></div></div>{% endfor %}</section>
+{% endblock %}
